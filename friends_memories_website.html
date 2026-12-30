@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Story — Friends Forever</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#101015;color:#fff;font-family:Arial,Helvetica,sans-serif;overflow-x:hidden}
+.hero{height:100svh;min-height:620px;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;padding:30px;background:radial-gradient(ellipse at 50% 65%,#5d354d 0%,#28202e 38%,#101015 75%)}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 60%,#101015);pointer-events:none}
+.hero-inner{z-index:1;max-width:850px}.tiny{letter-spacing:5px;text-transform:uppercase;font-size:11px;color:#e6a9bd}.hero h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(54px,10vw,118px);line-height:.92;margin:25px 0}.hero p{color:#d2c6d0;font-size:16px;line-height:1.8;max-width:520px;margin:0 auto 34px}
+.scroll{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#e9c4d1;animation:bob 1.8s infinite}@keyframes bob{50%{transform:translateY(8px)}}
+.topbar{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:14px 5vw;background:#101015dd;backdrop-filter:blur(12px);border-bottom:1px solid #ffffff12}.brand{font-family:Georgia,serif;font-size:20px}.actions{display:flex;gap:9px;align-items:center}.btn{border:1px solid #d68ca8;background:#d68ca8;color:#1c1219;border-radius:30px;padding:11px 17px;font-size:12px;font-weight:700;cursor:pointer}.btn.alt{background:transparent;color:#f0c5d4;border-color:#ffffff44}input{display:none}
+.intro{text-align:center;padding:100px 20px 55px}.intro h2{font:400 clamp(36px,6vw,65px) Georgia,serif;margin:14px 0}.intro p{color:#a99da8;line-height:1.7;font-size:14px}
+.story{max-width:1000px;margin:auto;padding:10px 22px 100px;position:relative}.story:before{content:"";position:absolute;top:0;bottom:0;left:50%;width:1px;background:linear-gradient(transparent,#98647a 10%,#98647a 90%,transparent)}
+.memory{min-height:78vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:50px;position:relative;padding:55px 0}
+.memory:nth-child(even) .photo-wrap{order:2}.memory:nth-child(even) .words{order:1;text-align:right}
+.photo-wrap{position:relative;z-index:1}.photo{width:100%;height:min(65vh,530px);min-height:330px;object-fit:cover;display:block;border-radius:4px;box-shadow:0 24px 80px #0008;background:linear-gradient(135deg,#46303e,#24212b)}
+.photo-wrap:after{content:"";position:absolute;inset:12px -12px -12px 12px;border:1px solid #d68ca866;z-index:-1;border-radius:4px}
+.words{padding:20px 10px}.number{color:#d68ca8;letter-spacing:4px;font-size:11px}.words h3{font:400 clamp(30px,4vw,48px) Georgia,serif;margin:16px 0}.words p{font-size:14px;line-height:1.8;color:#b9adb7}.date{font-size:10px;letter-spacing:2px;color:#8d7b89;text-transform:uppercase;margin-top:24px}
+.reveal{opacity:0;transform:translateY(65px) scale(.97);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}.reveal.visible{opacity:1;transform:none}
+.empty{text-align:center;border:1px dashed #765365;padding:65px 20px;margin:35px auto;max-width:650px;color:#c5b5c0;line-height:1.8}.empty strong{display:block;font:32px Georgia,serif;color:white;margin-bottom:12px}
+.end{text-align:center;padding:110px 20px 130px;background:linear-gradient(#101015,#2b1d29)}.end h2{font:400 clamp(38px,7vw,72px) Georgia,serif;margin:20px 0}.end p{color:#c5b5c0;line-height:1.8}
+footer{text-align:center;padding:24px;color:#806f7c;font-size:11px;letter-spacing:2px}
+@media(max-width:700px){.story:before{left:12px}.memory{grid-template-columns:1fr;gap:22px;min-height:auto;padding:55px 0 85px 25px}.memory:nth-child(even) .photo-wrap,.memory:nth-child(even) .words{order:initial;text-align:left}.photo{height:62vh;min-height:300px;max-height:500px}.words{padding:10px 0}.topbar{padding:12px 15px}.brand{font-size:17px}.btn{padding:10px 12px;font-size:11px}}
+</style>
+</head>
+<body>
+<section class="hero">
+ <div class="hero-inner">
+  <div class="tiny">A collection of moments · A lifetime of friendship</div>
+  <h1>Our Story<br>in Moments.</h1>
+  <p>Some people turn ordinary days into unforgettable memories. This little space is for all of ours.</p>
+  <div class="scroll">Scroll to remember ↓</div>
+ </div>
+</section>
+<nav class="topbar">
+ <div class="brand">the good times ♡</div>
+ <div class="actions">
+  <label class="btn" for="photoInput">＋ Add memories</label>
+  <button class="btn alt" id="topBtn">Back to top ↑</button>
+  <input id="photoInput" type="file" accept="image/*" multiple>
+ </div>
+</nav>
+<section class="intro reveal">
+ <div class="tiny">little things, big memories</div>
+ <h2>Remember when?</h2>
+ <p>Keep scrolling. The best moments deserve to be relived.</p>
+</section>
+<main class="story" id="story">
+ <div class="empty" id="empty"><strong>Your story starts here. ✨</strong>Add your friends' photos using the button above.<br>As you scroll, each memory will gently appear on the screen.</div>
+</main>
+<section class="end reveal">
+ <div class="tiny">and this is only the beginning</div>
+ <h2>To be continued...</h2>
+ <p>More laughs. More adventures. More memories together. ♡</p>
+</section>
+<footer>MADE OF FRIENDSHIP & LITTLE MOMENTS</footer>
+<script>
+const input=document.getElementById('photoInput'),story=document.getElementById('story'),empty=document.getElementById('empty');
+let memories=[];try{memories=JSON.parse(localStorage.getItem('scrollFriendMemories')||'[]')}catch(e){}
+const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.14});
+function observeAll(){document.querySelectorAll('.reveal').forEach(el=>observer.observe(el))}
+function render(){
+ story.innerHTML='';
+ if(!memories.length){story.appendChild(empty);return}
+ memories.forEach((m,i)=>{
+  const section=document.createElement('section');section.className='memory reveal';
+  const wrap=document.createElement('div');wrap.className='photo-wrap';
+  const img=document.createElement('img');img.className='photo';img.src=m.src;img.alt=m.title||'Friendship memory';wrap.appendChild(img);
+  const words=document.createElement('div');words.className='words';
+  const no=document.createElement('div');no.className='number';no.textContent='MEMORY '+String(i+1).padStart(2,'0');
+  const h=document.createElement('h3');h.textContent=m.title||'One for the memories';
+  const p=document.createElement('p');p.textContent=m.caption||'A moment we will always keep close.';
+  const date=document.createElement('div');date.className='date';date.textContent=m.date||'FOREVER IN OUR HEARTS';
+  words.append(no,h,p,date);section.append(wrap,words);story.appendChild(section);
+ });
+ observeAll();
+}
+input.addEventListener('change',async()=>{
+ const files=[...input.files].filter(f=>f.type.startsWith('image/'));
+ for(const file of files){
+  const src=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file)});
+  const title=prompt('What should this memory be called?',file.name.replace(/\.[^.]+$/,''));
+  const caption=prompt('Add a little story (optional):','The moments we never want to forget.');
+  memories.push({src,title:title||'One for the memories',caption:caption||'',date:new Date().toLocaleDateString()});
+ }
+ try{localStorage.setItem('scrollFriendMemories',JSON.stringify(memories));render()}
+ catch(e){alert('Browser storage is full. Add fewer photos or use smaller image files.')}
+ input.value='';
+});
+document.getElementById('topBtn').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+observeAll();render();
+</script>
+</body>
+</html>
