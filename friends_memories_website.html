@@ -1,96 +1,154 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Our Story — Friends Forever</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Always Us: A Friendship Story</title>
+<meta name="claude:search" content="A cinematic friendship memories website. Visitors scroll through five photo chapters and open pictures full screen. Dark, warm cream styling, like a digital photo album or documentary.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#101015;color:#fff;font-family:Arial,Helvetica,sans-serif;overflow-x:hidden}
-.hero{height:100svh;min-height:620px;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;padding:30px;background:radial-gradient(ellipse at 50% 65%,#5d354d 0%,#28202e 38%,#101015 75%)}
-.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 60%,#101015);pointer-events:none}
-.hero-inner{z-index:1;max-width:850px}.tiny{letter-spacing:5px;text-transform:uppercase;font-size:11px;color:#e6a9bd}.hero h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(54px,10vw,118px);line-height:.92;margin:25px 0}.hero p{color:#d2c6d0;font-size:16px;line-height:1.8;max-width:520px;margin:0 auto 34px}
-.scroll{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#e9c4d1;animation:bob 1.8s infinite}@keyframes bob{50%{transform:translateY(8px)}}
-.topbar{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:14px 5vw;background:#101015dd;backdrop-filter:blur(12px);border-bottom:1px solid #ffffff12}.brand{font-family:Georgia,serif;font-size:20px}.actions{display:flex;gap:9px;align-items:center}.btn{border:1px solid #d68ca8;background:#d68ca8;color:#1c1219;border-radius:30px;padding:11px 17px;font-size:12px;font-weight:700;cursor:pointer}.btn.alt{background:transparent;color:#f0c5d4;border-color:#ffffff44}input{display:none}
-.intro{text-align:center;padding:100px 20px 55px}.intro h2{font:400 clamp(36px,6vw,65px) Georgia,serif;margin:14px 0}.intro p{color:#a99da8;line-height:1.7;font-size:14px}
-.story{max-width:1000px;margin:auto;padding:10px 22px 100px;position:relative}.story:before{content:"";position:absolute;top:0;bottom:0;left:50%;width:1px;background:linear-gradient(transparent,#98647a 10%,#98647a 90%,transparent)}
-.memory{min-height:78vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:50px;position:relative;padding:55px 0}
-.memory:nth-child(even) .photo-wrap{order:2}.memory:nth-child(even) .words{order:1;text-align:right}
-.photo-wrap{position:relative;z-index:1}.photo{width:100%;height:min(65vh,530px);min-height:330px;object-fit:cover;display:block;border-radius:4px;box-shadow:0 24px 80px #0008;background:linear-gradient(135deg,#46303e,#24212b)}
-.photo-wrap:after{content:"";position:absolute;inset:12px -12px -12px 12px;border:1px solid #d68ca866;z-index:-1;border-radius:4px}
-.words{padding:20px 10px}.number{color:#d68ca8;letter-spacing:4px;font-size:11px}.words h3{font:400 clamp(30px,4vw,48px) Georgia,serif;margin:16px 0}.words p{font-size:14px;line-height:1.8;color:#b9adb7}.date{font-size:10px;letter-spacing:2px;color:#8d7b89;text-transform:uppercase;margin-top:24px}
-.reveal{opacity:0;transform:translateY(65px) scale(.97);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}.reveal.visible{opacity:1;transform:none}
-.empty{text-align:center;border:1px dashed #765365;padding:65px 20px;margin:35px auto;max-width:650px;color:#c5b5c0;line-height:1.8}.empty strong{display:block;font:32px Georgia,serif;color:white;margin-bottom:12px}
-.end{text-align:center;padding:110px 20px 130px;background:linear-gradient(#101015,#2b1d29)}.end h2{font:400 clamp(38px,7vw,72px) Georgia,serif;margin:20px 0}.end p{color:#c5b5c0;line-height:1.8}
-footer{text-align:center;padding:24px;color:#806f7c;font-size:11px;letter-spacing:2px}
-@media(max-width:700px){.story:before{left:12px}.memory{grid-template-columns:1fr;gap:22px;min-height:auto;padding:55px 0 85px 25px}.memory:nth-child(even) .photo-wrap,.memory:nth-child(even) .words{order:initial;text-align:left}.photo{height:62vh;min-height:300px;max-height:500px}.words{padding:10px 0}.topbar{padding:12px 15px}.brand{font-size:17px}.btn{padding:10px 12px;font-size:11px}}
+:root{color-scheme:dark;--ink:#14100e;--cream:#f1e7d6;--ember:#d9955b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--ink);color:var(--cream);font:400 1.15rem/1.5 'Cormorant Garamond',Georgia,serif;overflow-x:hidden}
+h1,h2{font-weight:400;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(2.6rem,7vw,6rem);max-width:15ch}
+h2{font-size:clamp(2.4rem,6vw,5rem)}
+.screen{min-height:100vh;position:relative;display:grid;place-items:center;text-align:center;padding:2rem;overflow:hidden}
+.bg{position:absolute;inset:-8% 0;background:radial-gradient(circle at 30% 35%,#7a4a2c,transparent 55%),radial-gradient(circle at 75% 70%,#4a2a35,transparent 55%),var(--ink);background-size:cover;background-position:center}
+.shade{position:absolute;inset:0;background:linear-gradient(#14100e88,#14100e55 50%,var(--ink))}
+.over{position:relative;display:grid;gap:1.5rem;justify-items:center}
+.sub{max-width:38ch;font-style:italic;font-size:1.4rem}
+.dust{position:absolute;width:4px;height:4px;border-radius:50%;background:#ffd9a8;box-shadow:0 0 12px 3px #ffb76b88;opacity:0;animation:dust 11s linear infinite}
+@keyframes dust{40%{opacity:.7}100%{transform:translate(30px,-35vh);opacity:0}}
+.cue{position:absolute;bottom:1.5rem;left:50%;width:1px;height:4rem;background:linear-gradient(transparent,var(--cream));animation:cue 2s infinite}
+@keyframes cue{0%{opacity:0;transform:translateY(-1rem)}50%{opacity:1}100%{opacity:0;transform:translateY(.5rem)}}
+.chapter{padding:18vh 6vw 8vh;max-width:1400px;margin:auto}
+.chapter header{margin-bottom:10vh}
+.chapter small{color:var(--ember);letter-spacing:.3em;font-size:.9rem}
+.chapter header p{font-style:italic;font-size:1.5rem;margin-top:.75rem}
+.cream{background:var(--cream);color:var(--ink)}.cream small{color:#8a4f22}
+.layout{display:grid;grid-template-columns:repeat(12,1fr);gap:4vh 2vw;align-items:start}
+figure{min-width:0}figcaption{font-style:italic;padding-top:.6rem}
+.ph{display:block;width:100%;border:0;padding:0;background:#3a2a22;overflow:hidden;cursor:pointer;aspect-ratio:4/5;color:var(--cream);font:inherit}
+.ph:focus-visible,.lb button:focus-visible{outline:2px solid var(--ember);outline-offset:3px}
+.par,.media{display:block;width:100%;height:100%}
+.media{transition:transform .8s,filter .8s}.ph:hover .media{transform:scale(1.05);filter:brightness(1.1)}
+.media img{width:100%;height:100%;object-fit:cover;display:block}
+.blank{display:grid;place-items:center;width:100%;height:100%;background:linear-gradient(150deg,#8a5b3c,#3b2630 60%,#1d1714);font-style:italic}
+.l0 figure:nth-child(1){grid-column:1/8}.l0 figure:nth-child(2){grid-column:8/13;margin-top:30vh}.l0 figure:nth-child(3){grid-column:3/9;margin-top:-10vh}
+.l1 figure{grid-column:span 4}.l1 figure:nth-child(odd){rotate:-3deg}.l1 figure:nth-child(even){rotate:3deg;margin-top:12vh}.l1 .ph{border:8px solid #fff8ec;box-shadow:0 14px 30px #0004}
+.l3 figure{grid-column:span 3}.l3 figure:nth-child(3n+2){margin-top:14vh}.l3 figure:nth-child(3n){grid-column:span 4}.l3 figure:nth-child(4){grid-column:2/6}
+.l4 figure:nth-child(1){grid-column:1/13}.l4 figure:nth-child(1) .ph{aspect-ratio:16/9}.l4 figure:nth-child(2){grid-column:1/6}.l4 figure:nth-child(3){grid-column:5/11;margin-top:18vh;position:relative}.l4 figure:nth-child(4){grid-column:8/13}
+.film .slide{position:relative;height:90vh;margin-bottom:2vh}
+.film .slide .ph{height:100%;aspect-ratio:auto}
+.film .slide figcaption{position:absolute;left:6vw;bottom:5vh;font-size:2rem;text-shadow:0 2px 12px #000;pointer-events:none}
+.film.pinned{height:100vh;position:relative;overflow:hidden}.film.pinned .slide{position:absolute;inset:0;height:100%;margin:0}
+.bar{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;height:3px;background:var(--ember);transform-origin:left;transform:scaleX(0);z-index:5}
+.cursor{position:fixed;left:-18px;top:-18px;width:36px;height:36px;border:1px solid var(--ember);border-radius:50%;pointer-events:none;z-index:20;transition:translate .12s ease-out;translate:-99px -99px}
+@media(hover:none){.cursor{display:none}}
+.lb{position:fixed;inset:0;background:#0b0807f5;z-index:10;display:grid;place-items:center;padding:4rem 1rem}
+.lb .big{width:min(90vw,900px);height:75vh;text-align:center}.lb .big img{width:100%;height:100%;object-fit:contain}
+.lb button{position:absolute;background:#14100ecc;color:var(--cream);border:1px solid #f1e7d655;border-radius:50%;width:3rem;height:3rem;font-size:1.5rem;cursor:pointer}
+@media(max-width:700px){.layout figure:nth-child(n){grid-column:1/13;margin-top:0}.l0 figure:nth-child(even),.l4 figure:nth-child(3){grid-column:3/13}.l1 figure:nth-child(n),.l3 figure:nth-child(n){grid-column:span 6}.l3 figure:nth-child(even){margin-top:6vh}}
+@media(prefers-reduced-motion:reduce){.dust,.cue{animation:none}.media{transition:none}}
 </style>
 </head>
 <body>
-<section class="hero">
- <div class="hero-inner">
-  <div class="tiny">A collection of moments · A lifetime of friendship</div>
-  <h1>Our Story<br>in Moments.</h1>
-  <p>Some people turn ordinary days into unforgettable memories. This little space is for all of ours.</p>
-  <div class="scroll">Scroll to remember ↓</div>
- </div>
-</section>
-<nav class="topbar">
- <div class="brand">the good times ♡</div>
- <div class="actions">
-  <label class="btn" for="photoInput">＋ Add memories</label>
-  <button class="btn alt" id="topBtn">Back to top ↑</button>
-  <input id="photoInput" type="file" accept="image/*" multiple>
- </div>
-</nav>
-<section class="intro reveal">
- <div class="tiny">little things, big memories</div>
- <h2>Remember when?</h2>
- <p>Keep scrolling. The best moments deserve to be relived.</p>
-</section>
-<main class="story" id="story">
- <div class="empty" id="empty"><strong>Your story starts here. ✨</strong>Add your friends' photos using the button above.<br>As you scroll, each memory will gently appear on the screen.</div>
-</main>
-<section class="end reveal">
- <div class="tiny">and this is only the beginning</div>
- <h2>To be continued...</h2>
- <p>More laughs. More adventures. More memories together. ♡</p>
-</section>
-<footer>MADE OF FRIENDSHIP & LITTLE MOMENTS</footer>
+<div id="root"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/framer-motion@11.11.17/dist/framer-motion.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
 <script>
-const input=document.getElementById('photoInput'),story=document.getElementById('story'),empty=document.getElementById('empty');
-let memories=[];try{memories=JSON.parse(localStorage.getItem('scrollFriendMemories')||'[]')}catch(e){}
-const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.14});
-function observeAll(){document.querySelectorAll('.reveal').forEach(el=>observer.observe(el))}
-function render(){
- story.innerHTML='';
- if(!memories.length){story.appendChild(empty);return}
- memories.forEach((m,i)=>{
-  const section=document.createElement('section');section.className='memory reveal';
-  const wrap=document.createElement('div');wrap.className='photo-wrap';
-  const img=document.createElement('img');img.className='photo';img.src=m.src;img.alt=m.title||'Friendship memory';wrap.appendChild(img);
-  const words=document.createElement('div');words.className='words';
-  const no=document.createElement('div');no.className='number';no.textContent='MEMORY '+String(i+1).padStart(2,'0');
-  const h=document.createElement('h3');h.textContent=m.title||'One for the memories';
-  const p=document.createElement('p');p.textContent=m.caption||'A moment we will always keep close.';
-  const date=document.createElement('div');date.className='date';date.textContent=m.date||'FOREVER IN OUR HEARTS';
-  words.append(no,h,p,date);section.append(wrap,words);story.appendChild(section);
- });
- observeAll();
+/* ===== EDIT YOUR STORY HERE: put each photo in src, and its caption ===== */
+const P=(...captions)=>captions.map(caption=>({src:'',caption}));
+const HERO='', FINALE='';
+const CHAPTERS=[
+ {title:'The Beginning',line:'Every great story starts somewhere.',layout:'l0',photos:P('Where it all began','','Before we knew')},
+ {title:'The Crazy Moments',line:'Too many laughs. Too many stupid decisions. Zero regrets.',layout:'l1',cream:true,photos:P('Whose idea was this?','','No explanation needed')},
+ {title:'The Unforgettable Days',line:'Days we wish we could live again.',layout:'film',photos:P('That day','That sunset','That night')},
+ {title:'The Little Things',line:'Random moments. Endless memories.',layout:'l3',cream:true,photos:P('','Chai breaks','','','Just because','')},
+ {title:'Always Us',line:'Different paths, same bond.',layout:'l4',photos:P('All of us','','','Still us')}
+];
+/* ======================================================================== */
+const h=React.createElement,{useState,useEffect,useRef}=React,{motion,AnimatePresence,MotionConfig}=Motion;
+let n=0;CHAPTERS.forEach(c=>c.photos.forEach(p=>p.id=n++));
+const ALL=CHAPTERS.flatMap(c=>c.photos);
+const Img=({p})=>p.src?h('img',{src:p.src,alt:p.caption||'Memory '+(p.id+1),loading:'lazy',decoding:'async'}):h('span',{className:'blank'},'Your photo '+(p.id+1));
+const Photo=({p,open,cls,fx})=>h('figure',{className:cls,'data-fx':fx},
+ h('button',{className:'ph',onClick:()=>open(p.id),'aria-label':'Open photo '+(p.id+1)},h('span',{className:'par'},h('span',{className:'media'},h(Img,{p})))),
+ p.caption&&h('figcaption',null,p.caption));
+const Chapter=({c,i,open})=>{
+ const head=h('header',{'data-fx':'up'},h('small',null,'CHAPTER 0'+(i+1)),h('h2',null,c.title),h('p',null,c.line));
+ if(c.layout==='film')return h(React.Fragment,null,h('section',{className:'chapter'},head),h('section',{className:'film'},c.photos.map(p=>h(Photo,{key:p.id,p,open,cls:'slide'}))));
+ return h('div',{className:c.cream?'cream':''},h('section',{className:'chapter'},head,h('div',{className:'layout '+c.layout},
+  c.photos.map((p,k)=>h(Photo,{key:p.id,p,open,fx:['left','right','zoom'][k%3]})))));
+};
+const Bg=({src})=>h('div',{className:'bg','data-bg':1,style:src?{backgroundImage:`url(${src})`}:null});
+
+function Lightbox({at,set}){
+ const close=useRef(),x=useRef(0),p=ALL[at];
+ const go=d=>set((at+d+ALL.length)%ALL.length);
+ useEffect(()=>{const from=document.activeElement;close.current.focus();document.body.style.overflow='hidden';window.lenis&&lenis.stop();
+  return()=>{document.body.style.overflow='';window.lenis&&lenis.start();from&&from.focus({preventScroll:true})}},[]);
+ const key=e=>{if(e.key==='Escape')set(null);if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1);
+  if(e.key==='Tab'){e.preventDefault();const b=[...e.currentTarget.querySelectorAll('button')];b[(b.indexOf(document.activeElement)+(e.shiftKey?2:1))%3].focus()}};
+ const btn=(label,text,fn,style,ref)=>h('button',{'aria-label':label,onClick:fn,style,ref},text);
+ return h(motion.div,{className:'lb',role:'dialog','aria-modal':true,'aria-label':'Photo viewer',initial:{opacity:0},animate:{opacity:1},exit:{opacity:0},onKeyDown:key,
+   onTouchStart:e=>x.current=e.touches[0].clientX,onTouchEnd:e=>{const d=e.changedTouches[0].clientX-x.current;if(Math.abs(d)>50)go(d<0?1:-1)}},
+  h(AnimatePresence,{mode:'wait'},h(motion.figure,{key:at,className:'big',initial:{opacity:0,scale:.96},animate:{opacity:1,scale:1},exit:{opacity:0}},h(Img,{p}),h('figcaption',null,p.caption))),
+  btn('Close','×',()=>set(null),{top:'1rem',right:'1rem'},close),btn('Previous photo','‹',()=>go(-1),{left:'1rem',bottom:'1rem'}),btn('Next photo','›',()=>go(1),{right:'1rem',bottom:'1rem'}));
 }
-input.addEventListener('change',async()=>{
- const files=[...input.files].filter(f=>f.type.startsWith('image/'));
- for(const file of files){
-  const src=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file)});
-  const title=prompt('What should this memory be called?',file.name.replace(/\.[^.]+$/,''));
-  const caption=prompt('Add a little story (optional):','The moments we never want to forget.');
-  memories.push({src,title:title||'One for the memories',caption:caption||'',date:new Date().toLocaleDateString()});
- }
- try{localStorage.setItem('scrollFriendMemories',JSON.stringify(memories));render()}
- catch(e){alert('Browser storage is full. Add fewer photos or use smaller image files.')}
- input.value='';
-});
-document.getElementById('topBtn').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
-observeAll();render();
+
+function App(){
+ const [at,set]=useState(null),cur=useRef();
+ useEffect(()=>{
+  const move=e=>cur.current.style.translate=`${e.clientX}px ${e.clientY}px`;
+  addEventListener('pointermove',move);
+  gsap.registerPlugin(ScrollTrigger);
+  const mm=gsap.matchMedia();
+  gsap.to('.bar',{scaleX:1,ease:'none',scrollTrigger:{start:0,end:'max',scrub:true}});
+  mm.add('(prefers-reduced-motion: no-preference)',()=>{
+   let tick;
+   if(window.Lenis){window.lenis=new Lenis();lenis.on('scroll',ScrollTrigger.update);tick=t=>lenis.raf(t*1000);gsap.ticker.add(tick)}
+   gsap.utils.toArray('[data-fx], .film').forEach(el=>{
+    if(el.classList.contains('film')){
+     el.classList.add('pinned');
+     const s=el.querySelectorAll('.slide');
+     const tl=gsap.timeline({scrollTrigger:{trigger:el,pin:true,scrub:1,end:'+='+s.length*90+'%'}});
+     s.forEach((x,i)=>{if(i)tl.from(x,{autoAlpha:0,duration:1});tl.fromTo(x.querySelector('.par'),{scale:1},{scale:1.1,duration:1.5,ease:'none'},i?'<':0)});
+     return;
+    }
+    const fx=el.dataset.fx;
+    gsap.from(el,{opacity:0,x:fx==='left'?-90:fx==='right'?90:0,y:60,scale:fx==='zoom'?.82:.95,duration:1.3,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%'}});
+    const ph=el.querySelector('.ph'),par=el.querySelector('.par');
+    if(ph){
+     gsap.from(ph,{clipPath:'inset(100% 0 0 0)',duration:1.4,ease:'power4.inOut',scrollTrigger:{trigger:el,start:'top 88%'}});
+     gsap.fromTo(par,{yPercent:-5,scale:1.12},{yPercent:5,scale:1.12,ease:'none',scrollTrigger:{trigger:el,scrub:true}});
+    }
+   });
+   gsap.utils.toArray('[data-bg]').forEach(b=>gsap.fromTo(b,{yPercent:-6},{yPercent:6,ease:'none',scrollTrigger:{trigger:b.parentNode,scrub:true}}));
+   gsap.to('.fade',{opacity:1,ease:'none',scrollTrigger:{trigger:'.end',start:'center center',end:'bottom bottom',scrub:true}});
+   return()=>{tick&&gsap.ticker.remove(tick);window.lenis&&lenis.destroy();window.lenis=null;document.querySelector('.film').classList.remove('pinned')};
+  });
+  return()=>{removeEventListener('pointermove',move);mm.revert()};
+ },[]);
+ const rise=(d)=>({initial:{opacity:0,y:30},animate:{opacity:1,y:0},transition:{duration:1.6,delay:d}});
+ return h(MotionConfig,{reducedMotion:'user'},
+  h('div',{className:'bar'}),h('div',{className:'cursor',ref:cur,'aria-hidden':true}),
+  h('header',{className:'screen'},h(Bg,{src:HERO}),h('div',{className:'shade'}),
+   Array.from({length:18},(_,i)=>h('i',{key:i,className:'dust',style:{left:(i*37)%100+'%',top:40+(i*23)%60+'%',animationDelay:-i*.9+'s'}})),
+   h('div',{className:'over'},h(motion.h1,rise(.3),'Some Moments Become Memories. Some People Become Family.'),
+    h(motion.p,{className:'sub',...rise(1.2)},'A little collection of moments, madness, laughter and memories that will stay with us forever.')),
+   h('div',{className:'cue','aria-label':'Scroll down'})),
+  h('main',null,CHAPTERS.map((c,i)=>h(Chapter,{key:i,c,i,open:set}))),
+  h('section',{className:'screen'},h('div',{className:'over','data-fx':'up'},h('h2',{style:{maxWidth:'20ch'}},'Years will pass. Places will change. Life will move on. But these moments will always belong to us.'),h('p',{className:'sub'},'To the people who made ordinary days extraordinary. ❤️'))),
+  h('footer',{className:'screen end'},h(Bg,{src:FINALE}),!FINALE&&h('p',{className:'over sub'},'Your group photo goes here'),h('div',{className:'fade',style:{position:'absolute',inset:0,background:'linear-gradient(transparent 20%,var(--ink))',opacity:0}})),
+  h(AnimatePresence,null,at!==null&&h(Lightbox,{at,set})));
+}
+ReactDOM.createRoot(document.getElementById('root')).render(h(App));
 </script>
 </body>
 </html>
